@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festa Junina 2026 — Equipes</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --r:#C0392B; --o:#E67E22; --y:#F1C40F; --g:#27AE60; --b:#2980B9; --p:#8E44AD;
+  --bg:#FEF5E4; --card:#fffdf7; --borda:#D4A84B; --texto:#2C1A0E;
+  --sombra:rgba(192,90,43,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body {
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--texto);
+  min-height:100vh;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(241,196,15,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(192,57,43,0.06) 0%, transparent 50%),
+    repeating-linear-gradient(45deg, transparent, transparent 22px, rgba(212,168,75,0.05) 22px, rgba(212,168,75,0.05) 24px);
+}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:#F9EDD0;}
+::-webkit-scrollbar-thumb{background:var(--borda);border-radius:4px;}
+
+/* HEADER */
+header {
+  background:linear-gradient(160deg,#7B0000 0%,#B22222 35%,#C0392B 65%,#E67E22 100%);
+  box-shadow:0 6px 32px rgba(123,0,0,0.45);
+  position:relative;overflow:hidden;
+}
+header::before {
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(241,196,15,0.12) 0%,transparent 60%),
+             radial-gradient(ellipse at 70% 30%,rgba(255,255,255,0.07) 0%,transparent 40%);
+}
+.garland{display:flex;padding:0;background:rgba(0,0,0,0.15);overflow:hidden;position:relative;z-index:1;}
+.garland::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#5B0000,#8B4513,#5B0000,#8B4513,#5B0000);z-index:2;}
+.g-flag{flex:1;height:36px;clip-path:polygon(0 0,100% 0,50% 100%);
+  animation:sway 2.5s ease-in-out infinite alternate;}
+.g-flag:nth-child(2n){animation-delay:.4s;}
+.g-flag:nth-child(3n){animation-delay:.8s;}
+.g-flag:nth-child(5n){animation-delay:1.2s;}
+@keyframes sway{from{transform:rotate(-6deg) scaleY(.95);}to{transform:rotate(6deg) scaleY(1.05);}}
+.hcontent{text-align:center;padding:22px 24px 32px;position:relative;z-index:1;}
+.h-icons{display:flex;justify-content:center;gap:16px;font-size:1.8rem;margin-bottom:8px;}
+.h-icons span{display:inline-block;animation:float 3s ease-in-out infinite;}
+.h-icons span:nth-child(2){animation-delay:.5s;}
+.h-icons span:nth-child(3){animation-delay:1s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+header h1{font-family:'Lobster',cursive;font-size:clamp(2.4rem,6vw,3.8rem);color:#F1C40F;
+  text-shadow:3px 3px 0 #5B0000,6px 6px 0 rgba(0,0,0,.25);letter-spacing:2px;margin-bottom:6px;}
+header p{color:rgba(255,255,255,.9);font-size:.85rem;font-weight:800;letter-spacing:4px;text-transform:uppercase;}
+.h-star{position:absolute;font-size:1.3rem;opacity:.35;animation:twinkle 2s ease-in-out infinite alternate;}
+@keyframes twinkle{from{opacity:.2;transform:scale(.8);}to{opacity:.6;transform:scale(1.1);}}
+
+/* LAYOUT */
+main{max-width:1180px;margin:0 auto;padding:36px 18px 70px;
+  display:grid;grid-template-columns:400px 1fr;gap:30px;align-items:start;}
+@media(max-width:860px){main{grid-template-columns:1fr;}}
+
+/* CARD */
+.card{background:var(--card);border-radius:24px;border:3px solid var(--borda);
+  box-shadow:0 12px 40px var(--sombra),5px 5px 0 var(--borda),inset 0 1px 0 rgba(255,255,255,.8);
+  overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-2px);
+  box-shadow:0 18px 50px var(--sombra),5px 5px 0 var(--borda),inset 0 1px 0 rgba(255,255,255,.8);}
+.ch{padding:18px 22px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;}
+.ch::after{content:'';position:absolute;right:-20px;top:-20px;width:80px;height:80px;
+  border-radius:50%;background:rgba(255,255,255,.08);}
+.ch-icon{font-size:1.5rem;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));}
+.ch h2{font-family:'Lobster',cursive;font-size:1.25rem;color:#fff;letter-spacing:.5px;
+  text-shadow:1px 1px 0 rgba(0,0,0,.2);}
+.ch.red {background:linear-gradient(135deg,#C0392B,#7B0000);}
+.ch.grn {background:linear-gradient(135deg,#27AE60,#0E5C2D);}
+.ch.org {background:linear-gradient(135deg,#E67E22,#884200);}
+.ch.blue{background:linear-gradient(135deg,#2980B9,#1A4A6E);}
+.cb{padding:22px;}
+
+/* FORM */
+.fg{margin-bottom:16px;}
+label{display:block;font-weight:900;font-size:.73rem;text-transform:uppercase;
+  letter-spacing:1.5px;color:#8B4A1A;margin-bottom:6px;}
+label .req{color:#C0392B;}
+input,select,textarea{width:100%;padding:11px 15px;border:2px solid #E8D5A3;border-radius:12px;
+  font-family:'Nunito',sans-serif;font-size:.95rem;background:var(--bg);color:var(--texto);
+  outline:none;transition:border-color .2s,box-shadow .2s,background .2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--o);
+  box-shadow:0 0 0 4px rgba(230,126,34,.15);background:#fff;}
+input::placeholder,textarea::placeholder{color:#C4A97A;}
+textarea{resize:vertical;min-height:72px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:460px){.frow{grid-template-columns:1fr;}}
+
+/* PICKER DE COR */
+.cor-label{font-weight:900;font-size:.73rem;text-transform:uppercase;
+  letter-spacing:1.5px;color:#8B4A1A;margin-bottom:8px;}
+.cor-wrap{display:flex;gap:10px;flex-wrap:wrap;padding:12px;
+  background:var(--bg);border-radius:12px;border:2px solid #E8D5A3;
+  min-height:58px;align-items:center;}
+.cor-btn{
+  width:36px;height:36px;
+  border-radius:50%;
+  border:3px solid transparent;
+  cursor:pointer;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+  outline:none;
+  position:relative;
+  flex-shrink:0;
+}
+.cor-btn:hover{transform:scale(1.2);box-shadow:0 3px 10px rgba(0,0,0,.3);}
+.cor-btn.on{border-color:#2C1A0E;transform:scale(1.2);box-shadow:0 3px 12px rgba(0,0,0,.35);}
+/* checkmark via outline box-shadow trick */
+.cor-btn.on::after{
+  content:'✓';
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  color:#fff;
+  font-size:14px;
+  font-weight:900;
+  line-height:1;
+  text-shadow:0 1px 3px rgba(0,0,0,.6);
+  pointer-events:none;
+}
+
+/* BOTÕES */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 22px;border:none;border-radius:14px;
+  font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:900;cursor:pointer;
+  transition:transform .15s,box-shadow .15s;text-transform:uppercase;
+  letter-spacing:1.5px;width:100%;margin-top:6px;}
+.btn:active{transform:scale(.97);}
+.btn-add{background:linear-gradient(135deg,#C0392B,#8B0000);color:#fff;
+  box-shadow:0 5px 18px rgba(192,57,43,.4),0 3px 0 #5B0000;}
+.btn-add:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(192,57,43,.5),0 3px 0 #5B0000;}
+.btn-cancel{background:linear-gradient(135deg,#95a5a6,#7f8c8d);color:#fff;
+  box-shadow:0 3px 0 #5D6D7E;}
+.btn-cancel:hover{transform:translateY(-2px);}
+
+.sm{padding:6px 12px;font-size:.72rem;border-radius:8px;border:none;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-weight:800;letter-spacing:.5px;
+  transition:transform .1s,opacity .15s;display:inline-flex;align-items:center;gap:4px;}
+.sm:hover{opacity:.9;transform:translateY(-1px);}
+.sm.edit{background:linear-gradient(135deg,#2980B9,#1A5276);color:#fff;box-shadow:0 2px 0 #1A5276;}
+.sm.del {background:linear-gradient(135deg,#C0392B,#7B0000);color:#fff;box-shadow:0 2px 0 #7B0000;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.sbox{background:linear-gradient(145deg,#fff,var(--bg));border:2px solid var(--borda);
+  border-radius:16px;padding:16px 8px;text-align:center;transition:transform .2s;}
+.sbox:hover{transform:translateY(-3px);}
+.snum{font-family:'Lobster',cursive;font-size:2.4rem;line-height:1;}
+.slbl{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:#9B6A2A;margin-top:4px;}
+
+/* FILTROS */
+.filtros{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+.filtros input,.filtros select{flex:1;min-width:130px;}
+
+/* TABELA */
+.tw{overflow-x:auto;border-radius:12px;overflow:hidden;border:2px solid #F0DDB0;}
+table{width:100%;border-collapse:collapse;font-size:.88rem;}
+thead tr{background:linear-gradient(135deg,#8B4513,#C0392B);}
+thead th{color:#fff;padding:12px 14px;text-align:left;font-weight:900;
+  font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap;}
+tbody tr{border-bottom:2px solid #F5E8C0;transition:background .2s;
+  animation:row-in .3s ease both;}
+tbody tr:hover{background:rgba(241,196,15,.07);}
+tbody tr:last-child{border-bottom:none;}
+td{padding:12px 14px;vertical-align:middle;}
+@keyframes row-in{from{opacity:0;transform:translateX(-6px);}to{opacity:1;transform:translateX(0);}}
+.circ{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(0,0,0,.12);
+  display:inline-block;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.68rem;
+  font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#fff;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.nome-btn{background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:.9rem;color:#C0392B;text-align:left;padding:0;}
+.nome-btn:hover{text-decoration:underline;color:#8B0000;}
+.td-part{font-family:'Lobster',cursive;font-size:1.2rem;color:#27AE60;}
+.result-count{font-size:.78rem;font-weight:700;color:#9B6A2A;margin-bottom:10px;
+  padding:6px 12px;background:rgba(212,168,75,.1);border-radius:8px;display:inline-block;}
+
+/* EMPTY / LOADING */
+.empty{text-align:center;padding:50px 20px;color:#B8860B;font-size:.93rem;font-weight:700;}
+.empty-icon{font-size:3.5rem;display:block;margin-bottom:12px;animation:float 3s ease-in-out infinite;}
+.loading{display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:30px;color:#9B6A2A;font-weight:700;}
+.spinner{width:22px;height:22px;border:3px solid #E8D5A3;border-top-color:#E67E22;
+  border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;
+  align-items:center;justify-content:center;animation:fi .2s;backdrop-filter:blur(4px);}
+.overlay.on{display:flex;}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;border-radius:24px;border:3px solid var(--borda);
+  box-shadow:0 30px 80px rgba(0,0,0,.35);width:95%;max-width:500px;overflow:hidden;
+  animation:su .28s cubic-bezier(.34,1.56,.64,1);}
+@keyframes su{from{transform:translateY(40px) scale(.95);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.mh{background:linear-gradient(135deg,#2980B9,#1A3A5C);color:#fff;padding:20px 22px;
+  display:flex;justify-content:space-between;align-items:center;}
+.mh h3{font-family:'Lobster',cursive;font-size:1.3rem;}
+.mclose{background:rgba(255,255,255,.15);border:none;color:#fff;font-size:1.1rem;
+  cursor:pointer;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;transition:background .15s;font-weight:900;}
+.mclose:hover{background:rgba(255,255,255,.3);}
+.mb{padding:22px;}
+.modal-team-header{display:flex;align-items:center;gap:16px;margin-bottom:18px;
+  padding-bottom:16px;border-bottom:2px dashed #F0DDB0;}
+.modal-cor-circle{width:56px;height:56px;border-radius:50%;border:4px solid rgba(0,0,0,.1);
+  box-shadow:0 4px 16px rgba(0,0,0,.15);flex-shrink:0;}
+.modal-team-name{font-family:'Lobster',cursive;font-size:1.4rem;color:#2C1A0E;line-height:1.2;}
+.modal-team-mod{font-size:.8rem;font-weight:800;color:#9B6A2A;margin-top:3px;
+  text-transform:uppercase;letter-spacing:1px;}
+.drow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dbox{background:var(--bg);border-radius:12px;padding:13px;border:1.5px solid #EDD8A0;}
+.dlbl{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;
+  color:#9B6A2A;margin-bottom:4px;}
+.dval{font-weight:700;font-size:.93rem;color:#2C1A0E;}
+.dval.big{font-family:'Lobster',cursive;font-size:2rem;color:#27AE60;line-height:1;}
+.obs-box{margin-top:12px;background:var(--bg);border-radius:12px;padding:14px;border:1.5px dashed #EDD8A0;}
+.mf{padding:0 22px 20px;display:flex;gap:10px;justify-content:flex-end;}
+.mf .sm{padding:8px 18px;font-size:.8rem;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;color:#fff;padding:14px 22px;
+  border-radius:16px;font-weight:700;font-size:.93rem;box-shadow:0 6px 24px rgba(0,0,0,.2);
+  z-index:2000;transform:translateY(80px);opacity:0;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  display:flex;align-items:center;gap:10px;max-width:320px;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.ok {background:linear-gradient(135deg,#27AE60,#145A32);}
+.toast.err{background:linear-gradient(135deg,#C0392B,#7B0000);}
+
+.divider{text-align:center;font-size:1.2rem;margin:4px 0 14px;opacity:.5;letter-spacing:4px;}
+
+footer{text-align:center;padding:24px;color:#9B6A2A;font-size:.82rem;font-weight:700;
+  border-top:3px dashed var(--borda);background:rgba(212,168,75,.05);letter-spacing:.5px;}
+
+@media(max-width:600px){
+  .drow{grid-template-columns:1fr;}
+  .modal{border-radius:20px 20px 0 0;position:fixed;bottom:0;width:100%;max-width:100%;}
+  .overlay.on{align-items:flex-end;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-star" style="top:60px;left:5%;animation-delay:.3s">⭐</div>
+  <div class="h-star" style="top:40px;right:8%;animation-delay:.8s">✨</div>
+  <div class="h-star" style="bottom:30px;left:12%;animation-delay:1.2s;font-size:.9rem">🌟</div>
+  <div class="garland" id="flags"></div>
+  <div class="hcontent">
+    <div class="h-icons">
+      <span>🌽</span><span>🎪</span><span>🎶</span>
+    </div>
+    <h1>Festa Junina 2026</h1>
+    <p>✦ Cadastro de Equipes ✦</p>
+  </div>
+</header>
+
+<main>
+  <div style="display:flex;flex-direction:column;gap:24px;">
+
+    <!-- FORMULÁRIO -->
+    <div class="card">
+      <div class="ch red">
+        <span class="ch-icon">🎪</span>
+        <h2 id="form-title">Nova Equipe</h2>
+      </div>
+      <div class="cb">
+        <div class="fg">
+          <label>🏷️ Nome da Equipe <span class="req">*</span></label>
+          <input id="f-nome" placeholder="Ex: Quadrilha das Rosas" maxlength="60">
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>👤 Responsável <span class="req">*</span></label>
+            <input id="f-resp" placeholder="Nome do líder" maxlength="50">
+          </div>
+          <div class="fg">
+            <label>📱 Contato</label>
+            <input id="f-cont" placeholder="(00) 00000-0000" maxlength="20">
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>🎭 Modalidade <span class="req">*</span></label>
+            <select id="f-mod">
+              <option value="">Selecione...</option>
+              <option>Quadrilha Caipira</option>
+              <option>Quadrilha Estilizada</option>
+              <option>Dança Típica</option>
+              <option>Bumba Meu Boi</option>
+              <option>Forró</option>
+              <option>Show Musical</option>
+              <option>Concurso de Trajes</option>
+              <option>Outra</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>👥 Participantes</label>
+            <input id="f-part" type="number" placeholder="0" min="1" max="999">
+          </div>
+        </div>
+
+        <!-- PICKER DE COR -->
+        <div class="fg">
+          <div class="cor-label">🎨 Cor da Equipe</div>
+          <div class="cor-wrap" id="cor-wrap"></div>
+        </div>
+
+        <div class="fg">
+          <label>📝 Observações</label>
+          <textarea id="f-obs" placeholder="Informações adicionais..."></textarea>
+        </div>
+        <div class="divider">✦ ✦ ✦</div>
+        <button class="btn btn-add" id="btn-add" onclick="salvar()">
+          🎉 <span id="btn-lbl">Cadastrar Equipe</span>
+        </button>
+        <button class="btn btn-cancel" id="btn-cancel" style="display:none" onclick="cancelar()">
+          ✕ Cancelar Edição
+        </button>
+      </div>
+    </div>
+
+    <!-- RESUMO -->
+    <div class="card">
+      <div class="ch grn">
+        <span class="ch-icon">📊</span>
+        <h2>Resumo do Evento</h2>
+      </div>
+      <div class="cb">
+        <div class="stats">
+          <div class="sbox">
+            <div class="snum" id="s-total" style="color:#C0392B">0</div>
+            <div class="slbl">🏆 Equipes</div>
+          </div>
+          <div class="sbox">
+            <div class="snum" id="s-part" style="color:#27AE60">0</div>
+            <div class="slbl">👥 Pessoas</div>
+          </div>
+          <div class="sbox">
+            <div class="snum" id="s-mods" style="color:#2980B9">0</div>
+            <div class="slbl">🎭 Modalid.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LISTA -->
+  <div class="card" style="min-width:0">
+    <div class="ch org">
+      <span class="ch-icon">📋</span>
+      <h2>Equipes Cadastradas</h2>
+    </div>
+    <div class="cb">
+      <div class="filtros">
+        <input id="f-busca" placeholder="🔍 Buscar equipe ou responsável..." oninput="render()">
+        <select id="f-filtmod" onchange="render()">
+          <option value="">Todas as modalidades</option>
+          <option>Quadrilha Caipira</option>
+          <option>Quadrilha Estilizada</option>
+          <option>Dança Típica</option>
+          <option>Bumba Meu Boi</option>
+          <option>Forró</option>
+          <option>Show Musical</option>
+          <option>Concurso de Trajes</option>
+          <option>Outra</option>
+        </select>
+      </div>
+      <div id="result-info"></div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Cor</th><th>Equipe</th><th>Responsável</th>
+              <th>Modalidade</th><th>👥</th><th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="empty">
+          <span class="empty-icon">🎠</span>
+          Nenhuma equipe cadastrada ainda.<br>
+          <span style="color:#C0392B;font-weight:900;">Comece adicionando a primeira!</span>
+        </div>
+        <div class="loading" id="loading" style="display:none">
+          <div class="spinner"></div> Carregando equipes...
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="mh">
+      <h3>🎪 Detalhes da Equipe</h3>
+      <button class="mclose" onclick="closeModal()">✕</button>
+    </div>
+    <div class="mb" id="modal-body"></div>
+    <div class="mf">
+      <button class="sm edit" onclick="closeModal()">✔ Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toast-icon"></span>
+  <span id="toast-msg"></span>
+</div>
+
+<footer>
+  🌽 Festa Junina 2026 · Dados salvos no banco de dados Supabase 🌽
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  /* ====================================================
+     SUPABASE — NÃO ALTERAR
+     ==================================================== */
+  const SUPABASE_URL = "https://bbbyeeypfxctlbvtlayq.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJiYnllZXlwZnhjdGxidnRsYXlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4MTQ3MjAsImV4cCI6MjA5NTM5MDcyMH0.Mqh1hUBuVhPUIhTcAZY_7tCwNC0Yvw02T2ELqTXNVWs";
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  /* ====================================================
+     ESTADO
+     ==================================================== */
+  let equipes  = [];
+  let editId   = null;
+  let corAtual = '';
+
+  const CORES = ['#C0392B','#E67E22','#F1C40F','#27AE60','#2980B9','#8E44AD','#E91E8C','#5D4037'];
+
+  const MODS_COR = {
+    'Quadrilha Caipira'   : '#C0392B',
+    'Quadrilha Estilizada': '#8E44AD',
+    'Dança Típica'        : '#E67E22',
+    'Bumba Meu Boi'       : '#27AE60',
+    'Forró'               : '#2980B9',
+    'Show Musical'        : '#E91E8C',
+    'Concurso de Trajes'  : '#F39C12',
+    'Outra'               : '#7F8C8D'
+  };
+
+  /* ====================================================
+     BANDEIRINHAS
+     ==================================================== */
+  const flagsEl = document.getElementById('flags');
+  for (let i = 0; i < 60; i++) {
+    const d = document.createElement('div');
+    d.className = 'g-flag';
+    d.style.background = CORES[i % CORES.length];
+    flagsEl.appendChild(d);
+  }
+
+  /* ====================================================
+     PICKER DE CORES
+     ==================================================== */
+  const corWrap = document.getElementById('cor-wrap');
+  CORES.forEach(function(c) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cor-btn';
+    b.dataset.cor = c;
+    b.style.background = c;
+    b.title = 'Cor: ' + c;
+    b.addEventListener('click', function() { selecionarCor(c); });
+    corWrap.appendChild(b);
+  });
+
+  function selecionarCor(c) {
+    corAtual = c;
+    document.querySelectorAll('.cor-btn').forEach(function(b) {
+      b.classList.toggle('on', b.dataset.cor === c);
+    });
+  }
+
+  /* expõe ao escopo global para onclick= no HTML */
+  window.selecionarCor = selecionarCor;
+
+  /* ====================================================
+     CARREGAR
+     ==================================================== */
+  async function carregarEquipes() {
+    document.getElementById('loading').style.display = 'flex';
+    document.getElementById('empty').style.display   = 'none';
+    document.getElementById('tbody').innerHTML        = '';
+
+    const { data, error } = await supabase
+      .from('equipes_junina_2026')
+      .select('*')
+      .order('id', { ascending: false });
+
+    document.getElementById('loading').style.display = 'none';
+
+    if (error) { toast('Erro ao carregar equipes', 'err'); return; }
+
+    equipes = data || [];
+    render();
+    stats();
+  }
+
+  /* ====================================================
+     SALVAR
+     ==================================================== */
+  window.salvar = async function() {
+    const nome = document.getElementById('f-nome').value.trim();
+    const resp = document.getElementById('f-resp').value.trim();
+    const cont = document.getElementById('f-cont').value.trim();
+    const mod  = document.getElementById('f-mod').value;
+    const part = parseInt(document.getElementById('f-part').value) || 0;
+    const obs  = document.getElementById('f-obs').value.trim();
+
+    if (!nome) { toast('Informe o nome da equipe!', 'err'); return; }
+    if (!resp) { toast('Informe o responsável!', 'err');    return; }
+    if (!mod)  { toast('Selecione a modalidade!', 'err');   return; }
+
+    const btnAdd = document.getElementById('btn-add');
+    btnAdd.disabled = true;
+    btnAdd.innerHTML = '<div class="spinner" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff;"></div> Salvando...';
+
+    if (editId) {
+      const { error } = await supabase
+        .from('equipes_junina_2026')
+        .update({ nome, responsavel: resp, contato: cont, modalidade: mod,
+                  participantes: part, observacoes: obs, cor: corAtual })
+        .eq('id', editId);
+
+      btnAdd.disabled = false;
+      btnAdd.innerHTML = '💾 <span id="btn-lbl">Salvar Alterações</span>';
+
+      if (error) { toast('Erro ao atualizar', 'err'); return; }
+      toast('Equipe atualizada! ✏️', 'ok');
+      cancelar();
+
+    } else {
+      const { error } = await supabase
+        .from('equipes_junina_2026')
+        .insert([{ nome, responsavel: resp, contato: cont, modalidade: mod,
+                   participantes: part, observacoes: obs, cor: corAtual }]);
+
+      btnAdd.disabled = false;
+      btnAdd.innerHTML = '🎉 <span id="btn-lbl">Cadastrar Equipe</span>';
+
+      if (error) { toast('Erro ao cadastrar', 'err'); return; }
+      toast('Equipe cadastrada! 🎉', 'ok');
+      limpar();
+    }
+
+    carregarEquipes();
+  };
+
+  /* ====================================================
+     LIMPAR
+     ==================================================== */
+  function limpar() {
+    ['f-nome','f-resp','f-cont','f-obs'].forEach(function(id) {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('f-mod').value  = '';
+    document.getElementById('f-part').value = '';
+    corAtual = '';
+    document.querySelectorAll('.cor-btn').forEach(function(b) {
+      b.classList.remove('on');
+    });
+  }
+
+  /* ====================================================
+     CANCELAR
+     ==================================================== */
+  window.cancelar = function() {
+    editId = null;
+    limpar();
+    document.getElementById('form-title').textContent   = 'Nova Equipe';
+    document.getElementById('btn-cancel').style.display = 'none';
+    const btn = document.getElementById('btn-add');
+    btn.innerHTML = '🎉 <span id="btn-lbl">Cadastrar Equipe</span>';
+  };
+
+  /* ====================================================
+     EDITAR
+     ==================================================== */
+  window.editar = function(id) {
+    const e = equipes.find(function(x) { return x.id === id; });
+    if (!e) return;
+    editId = id;
+    document.getElementById('f-nome').value = e.nome;
+    document.getElementById('f-resp').value = e.responsavel;
+    document.getElementById('f-cont').value = e.contato    || '';
+    document.getElementById('f-mod').value  = e.modalidade;
+    document.getElementById('f-part').value = e.participantes || '';
+    document.getElementById('f-obs').value  = e.observacoes   || '';
+    selecionarCor(e.cor || '');
+    document.getElementById('form-title').textContent   = 'Editar Equipe';
+    document.getElementById('btn-add').innerHTML = '💾 <span id="btn-lbl">Salvar Alterações</span>';
+    document.getElementById('btn-cancel').style.display = 'block';
+    document.querySelector('header').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  /* ====================================================
+     EXCLUIR
+     ==================================================== */
+  window.deletar = async function(id) {
+    if (!confirm('Remover esta equipe do evento?')) return;
+
+    const { error } = await supabase
+      .from('equipes_junina_2026')
+      .delete()
+      .eq('id', id);
+
+    if (error) { toast('Erro ao remover', 'err'); return; }
+    toast('Equipe removida 🗑️', 'ok');
+    carregarEquipes();
+  };
+
+  /* ====================================================
+     MODAL
+     ==================================================== */
+  window.ver = function(id) {
+    const e = equipes.find(function(x) { return x.id === id; });
+    if (!e) return;
+    const corC  = e.cor || '#ccc';
+    const modBg = MODS_COR[e.modalidade] || '#7F8C8D';
+    const data  = e.created_at ? new Date(e.created_at).toLocaleDateString('pt-BR') : '—';
+
+    document.getElementById('modal-body').innerHTML =
+      '<div class="modal-team-header">' +
+        '<div class="modal-cor-circle" style="background:' + corC + '"></div>' +
+        '<div>' +
+          '<div class="modal-team-name">' + e.nome + '</div>' +
+          '<div class="modal-team-mod">' +
+            '<span class="badge" style="background:' + modBg + '">' + e.modalidade + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="drow">' +
+        '<div class="dbox"><div class="dlbl">👤 Responsável</div><div class="dval">' + e.responsavel + '</div></div>' +
+        '<div class="dbox"><div class="dlbl">📱 Contato</div><div class="dval">' + (e.contato || '—') + '</div></div>' +
+        '<div class="dbox"><div class="dlbl">👥 Participantes</div><div class="dval big">' + (e.participantes || 0) + '</div></div>' +
+        '<div class="dbox"><div class="dlbl">📅 Cadastrado</div><div class="dval">' + data + '</div></div>' +
+      '</div>' +
+      (e.observacoes ? '<div class="obs-box"><div class="dlbl">📝 Observações</div><div class="dval" style="margin-top:4px">' + e.observacoes + '</div></div>' : '');
+
+    document.getElementById('overlay').classList.add('on');
+  };
+
+  window.closeModal = function(ev) {
+    if (!ev || ev.target === document.getElementById('overlay')) {
+      document.getElementById('overlay').classList.remove('on');
+    }
+  };
+
+  /* ====================================================
+     RENDER TABELA
+     ==================================================== */
+  window.render = function() {
+    const busca = document.getElementById('f-busca').value.toLowerCase();
+    const fmod  = document.getElementById('f-filtmod').value;
+
+    let lista = equipes;
+    if (busca) lista = lista.filter(function(e) {
+      return e.nome.toLowerCase().includes(busca) ||
+             e.responsavel.toLowerCase().includes(busca);
+    });
+    if (fmod) lista = lista.filter(function(e) { return e.modalidade === fmod; });
+
+    const tbody = document.getElementById('tbody');
+    const empty = document.getElementById('empty');
+    const rinfo = document.getElementById('result-info');
+
+    if (!lista.length) {
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+      rinfo.innerHTML = '';
+      return;
+    }
+
+    empty.style.display = 'none';
+    rinfo.innerHTML = '<span class="result-count">🎪 ' + lista.length +
+      ' equipe' + (lista.length !== 1 ? 's' : '') + ' encontrada' +
+      (lista.length !== 1 ? 's' : '') + '</span>';
+
+    tbody.innerHTML = lista.map(function(e, i) {
+      return '<tr style="animation-delay:' + (i * 0.04) + 's">' +
+        '<td><span class="circ" style="background:' + (e.cor || '#ccc') + '"></span></td>' +
+        '<td><button class="nome-btn" onclick="ver(' + e.id + ')">' + e.nome + '</button></td>' +
+        '<td style="color:#5D4037;font-weight:700">' + e.responsavel + '</td>' +
+        '<td><span class="badge" style="background:' + (MODS_COR[e.modalidade] || '#7F8C8D') + '">' + e.modalidade + '</span></td>' +
+        '<td class="td-part">' + (e.participantes || 0) + '</td>' +
+        '<td><div style="display:flex;gap:5px;">' +
+          '<button class="sm edit" onclick="editar(' + e.id + ')" title="Editar">✏️</button>' +
+          '<button class="sm del"  onclick="deletar(' + e.id + ')" title="Remover">🗑️</button>' +
+        '</div></td>' +
+      '</tr>';
+    }).join('');
+  };
+
+  /* ====================================================
+     STATS
+     ==================================================== */
+  function stats() {
+    animateNum('s-total', equipes.length);
+    animateNum('s-part',  equipes.reduce(function(s, e) { return s + (e.participantes || 0); }, 0));
+    animateNum('s-mods',  new Set(equipes.map(function(e) { return e.modalidade; })).size);
+  }
+
+  function animateNum(id, target) {
+    const el = document.getElementById(id);
+    const start  = parseInt(el.textContent) || 0;
+    const frames = 20;
+    let   frame  = 0;
+    const step = function() {
+      frame++;
+      el.textContent = Math.round(start + (target - start) * (frame / frames));
+      if (frame < frames) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ====================================================
+     TOAST
+     ==================================================== */
+  function toast(msg, type) {
+    type = type || 'ok';
+    const t = document.getElementById('toast');
+    t.className = 'toast ' + type;
+    document.getElementById('toast-icon').textContent = type === 'ok' ? '✅' : '❌';
+    document.getElementById('toast-msg').textContent  = msg;
+    t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 3200);
+  }
+
+  /* ====================================================
+     INICIAR
+     ==================================================== */
+  carregarEquipes();
+
+}); // DOMContentLoaded
+</script>
+</body>
+</html>
